@@ -1,76 +1,34 @@
 package com.rds.mytodoapp.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.Data;
 
 import java.time.LocalDate;
 
 @Entity
+@Data
 public class Task {
-    // Generate fields, constructors, getters, and setters here
-    // Fields
+
+
+    // Create fields - id, title, description, status, dueDate as LocalDate
+    // status should an enum with values: PENDING, IN_PROGRESS, COMPLETED
+    public enum Status {
+        PENDING, IN_PROGRESS, COMPLETED
+    }
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+    @Column(nullable = false, length = 100)
     private String title;
+    @Column(length = 500)
     private String description;
+    @Column(nullable = false)
+    private Status status;
+    @Column
     private LocalDate dueDate;
-    private boolean isCompleted;
 
-    // Constructors
-    public Task() {
-    }
 
-    public Task(Long id, String title, String description, LocalDate dueDate, boolean isCompleted) {
-        this.id = id;
-        this.title = title;
-        this.description = description;
-        this.dueDate = dueDate;
-        this.isCompleted = isCompleted;
-    }
-
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public LocalDate getDueDate() {
-        return dueDate;
-    }
-
-    public void setDueDate(LocalDate dueDate) {
-        this.dueDate = dueDate;
-    }
-
-    public boolean isCompleted() {
-        return isCompleted;
-    }
-
-    public void setCompleted(boolean completed) {
-        isCompleted = completed;
-    }
 
 
 }
